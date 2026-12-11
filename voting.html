@@ -1,9 +1,8 @@
 <!DOCTYPE html>
-
 <html lang="en"><head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>OOmechala - Trip Voting & Itinerary</title>
+<title>OOmechala - Trip Voting &amp; Itinerary</title>
 <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
 <script id="tailwind-config">
         tailwind.config = {
@@ -100,9 +99,8 @@
             }
         }
     </script>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;display=swap" rel="stylesheet"/>
 <style>
         .material-symbols-outlined {
             font-variation-settings: 'FILL' 0;
@@ -112,8 +110,6 @@
         .material-symbols-outlined.fill {
             font-variation-settings: 'FILL' 1;
         }
-        
-        /* Subtle scrollbar for modern feel */
         ::-webkit-scrollbar {
             width: 8px;
             height: 8px;
@@ -132,10 +128,10 @@
         }
     </style>
 </head>
-<body class="bg-background text-on-background font-body-md min-h-screen flex overflow-hidden">
-<!-- SideNavBar (Shared Component) -->
-<nav class="bg-surface-container-lowest dark:bg-surface-container-low h-screen w-64 left-0 sticky shadow-md dark:shadow-none flex flex-col h-full py-stack-lg px-4 gap-stack-md z-50">
-<!-- Header -->
+<body class="bg-background text-on-background font-body-md min-h-screen md:h-screen flex flex-col md:flex-row md:overflow-hidden pb-24 md:pb-0">
+
+<!-- SideNavBar (Desktop) -->
+<nav class="bg-surface-container-lowest dark:bg-surface-container-low h-screen w-64 left-0 sticky shadow-md hidden md:flex flex-col py-stack-lg px-4 gap-stack-md z-50 shrink-0">
 <div class="px-4 mb-stack-lg">
 <div class="flex items-center gap-3 mb-1">
 <div class="w-8 h-8 rounded-lg bg-primary-container text-on-primary-container flex items-center justify-center font-bold">O</div>
@@ -143,240 +139,346 @@
 </div>
 <p class="text-label-caps font-label-caps text-on-surface-variant">Organized Adventure</p>
 </div>
-<!-- Main Navigation -->
 <div class="flex-1 flex flex-col gap-unit">
-<a class="flex items-center gap-3 px-4 py-3 rounded-xl text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-high dark:hover:bg-surface-container-highest active:scale-98 transition-all duration-200" href="index.html">
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl text-on-surface-variant hover:bg-surface-container-high active:scale-98 transition-all duration-200" href="index.html">
 <span class="material-symbols-outlined">map</span>
 <span class="text-label-caps font-label-caps">My Trips</span>
 </a>
-<a class="flex items-center gap-3 px-4 py-3 rounded-xl text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-high dark:hover:bg-surface-container-highest active:scale-98 transition-all duration-200" href="trip-room.html">
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl text-on-surface-variant hover:bg-surface-container-high active:scale-98 transition-all duration-200" href="trip-room.html">
 <span class="material-symbols-outlined">group</span>
 <span class="text-label-caps font-label-caps">Collaborators</span>
 </a>
-<a class="flex items-center gap-3 px-4 py-3 rounded-xl text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-high dark:hover:bg-surface-container-highest active:scale-98 transition-all duration-200" href="voting.html">
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl text-on-surface-variant hover:bg-surface-container-high active:scale-98 transition-all duration-200" href="voting.html">
 <span class="material-symbols-outlined">smart_toy</span>
 <span class="text-label-caps font-label-caps">Itinerary AI</span>
 </a>
-<a class="flex items-center gap-3 px-4 py-3 rounded-xl text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-high dark:hover:bg-surface-container-highest active:scale-98 transition-all duration-200" href="budget.html">
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl text-on-surface-variant hover:bg-surface-container-high active:scale-98 transition-all duration-200" href="budget.html">
 <span class="material-symbols-outlined">payments</span>
 <span class="text-label-caps font-label-caps">Budget</span>
 </a>
-<!-- Active State Context: Voting Engine -->
-<a class="flex items-center gap-3 px-4 py-3 rounded-xl bg-secondary-container dark:bg-secondary text-on-secondary-container dark:text-on-secondary font-bold active:scale-98 transition-all duration-200" href="voting.html">
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl bg-secondary-container text-on-secondary-container font-bold active:scale-98 transition-all duration-200" href="voting.html">
 <span class="material-symbols-outlined fill">how_to_vote</span>
 <span class="text-label-caps font-label-caps">Voting</span>
 </a>
 </div>
-<!-- CTA & Footer -->
 <div class="mt-auto flex flex-col gap-stack-sm pt-stack-md border-t border-surface-variant">
-<button class="w-full py-2 px-4 rounded-full border border-on-tertiary-container text-on-tertiary-container text-label-caps font-label-caps hover:bg-surface-container-high transition-colors mb-stack-sm">
-                Invite Friends
-            </button>
-<a class="flex items-center gap-3 px-4 py-2 rounded-xl text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-colors" href="#">
-<span class="material-symbols-outlined text-[18px]">help_outline</span>
-<span class="text-label-caps font-label-caps">Help</span>
-</a>
-<a class="flex items-center gap-3 px-4 py-2 rounded-xl text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-colors" href="#">
-<span class="material-symbols-outlined text-[18px]">logout</span>
-<span class="text-label-caps font-label-caps">Sign Out</span>
-</a>
+<button class="w-full py-2 px-4 rounded-full border border-on-tertiary-container text-on-tertiary-container text-label-caps font-label-caps hover:bg-surface-container-high transition-colors mb-stack-sm" onclick="copyInviteLink()" type="button">
+Invite Friends
+</button>
+<button class="flex items-center gap-3 px-4 py-2 rounded-xl text-on-surface-variant hover:bg-surface-container-high transition-colors text-left" onclick="resetVotingDemo()" type="button">
+<span class="material-symbols-outlined text-[18px]">restart_alt</span>
+<span class="text-label-caps font-label-caps">Reset Votes</span>
+</button>
 </div>
 </nav>
+
 <!-- Main Content Canvas -->
-<div class="flex-1 flex flex-col h-full relative">
-<!-- TopNavBar (Shared Component) -->
-<header class="w-full top-0 sticky shadow-sm dark:shadow-none bg-surface dark:bg-surface-container-low flex justify-between items-center px-margin-desktop py-4 z-40 bg-white dark:bg-surface-container-lowest">
-<div class="flex items-center gap-stack-lg">
-<!-- Search Bar (Left aligned per JSON) -->
-<div class="relative group">
-<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
-<input class="pl-10 pr-4 py-2 rounded-full bg-surface-container-low border-none focus:ring-2 focus:ring-primary-container text-body-sm font-body-sm text-on-surface w-64 transition-all" placeholder="Search itinerary..." type="text"/>
+<div class="flex-1 flex flex-col min-w-0 md:h-full relative">
+<!-- TopNavBar -->
+<header class="w-full top-0 sticky shadow-sm bg-white flex flex-wrap justify-between items-center gap-3 px-5 md:px-margin-desktop py-4 z-40">
+<div class="flex items-center gap-4 lg:gap-stack-lg flex-1 min-w-[200px]">
+<div class="relative group flex-1 max-w-xs">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-[20px]">search</span>
+<input class="pl-10 pr-4 py-2 rounded-full bg-surface-container-low border-none focus:ring-2 focus:ring-primary-container text-body-sm text-on-surface w-full transition-all" id="itinerarySearch" oninput="renderVotingCards()" placeholder="Search itinerary..." type="text"/>
 </div>
-<!-- Navigation Links -->
-<nav class="hidden md:flex gap-stack-md">
-<a class="text-on-surface-variant dark:text-outline-variant hover:text-secondary dark:hover:text-secondary-fixed transition-colors active:scale-95 transition-transform pb-1 text-body-md font-body-md" href="index.html">Dashboard</a>
-<a class="text-on-surface-variant dark:text-outline-variant hover:text-secondary dark:hover:text-secondary-fixed transition-colors active:scale-95 transition-transform pb-1 text-body-md font-body-md" href="voting.html">Explore</a>
-<!-- Active State: Trips (Context parent of Itinerary) -->
-<a class="text-primary dark:text-inverse-primary border-b-2 border-secondary font-bold hover:text-secondary dark:hover:text-secondary-fixed transition-colors active:scale-95 transition-transform pb-1 text-body-md font-body-md" href="trip-room.html">Trips</a>
-<a class="text-on-surface-variant dark:text-outline-variant hover:text-secondary dark:hover:text-secondary-fixed transition-colors active:scale-95 transition-transform pb-1 text-body-md font-body-md" href="budget.html">Community</a>
+<nav class="hidden lg:flex gap-stack-md">
+<a class="text-on-surface-variant hover:text-secondary transition-colors pb-1 text-body-md" href="index.html">Dashboard</a>
+<a class="text-on-surface-variant hover:text-secondary transition-colors pb-1 text-body-md" href="voting.html">Explore</a>
+<a class="text-primary border-b-2 border-secondary font-bold hover:text-secondary transition-colors pb-1 text-body-md" href="trip-room.html">Trips</a>
+<a class="text-on-surface-variant hover:text-secondary transition-colors pb-1 text-body-md" href="budget.html">Community</a>
 </nav>
 </div>
-<div class="flex items-center gap-stack-md">
-<button class="hidden lg:block px-6 py-2 rounded-full bg-primary-container text-on-primary-container text-body-sm font-body-md font-semibold hover:bg-opacity-90 transition-all shadow-[0px_4px_20px_rgba(10,25,47,0.05)]">
-                    New Trip
-                </button>
-<div class="flex items-center gap-unit text-on-surface-variant">
-<button class="p-2 rounded-full hover:bg-surface-container-high transition-colors"><span class="material-symbols-outlined">notifications</span></button>
-<button class="p-2 rounded-full hover:bg-surface-container-high transition-colors"><span class="material-symbols-outlined">chat_bubble</span></button>
-<button class="p-2 rounded-full hover:bg-surface-container-high transition-colors"><span class="material-symbols-outlined">settings</span></button>
-</div>
-<div class="w-10 h-10 rounded-full bg-surface-container-highest border-2 border-surface overflow-hidden ml-2 cursor-pointer shadow-sm">
-<img alt="User profile avatar" class="w-full h-full object-cover" data-alt="A professional headshot of a young professional in a brightly lit modern office setting. The image is clean, high resolution, and uses a soft, light-mode aesthetic with neutral background tones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA0GOIS0_JZtchA1ste3NXk59ZygjHeX57Sw5-DBIJEn_RAdCJAB7ta_uqPXjPCa5QFn5b_Ycsob6vbDT4YVj-LOwoNFMFTfdZnJniuvtUnbAzAukSQwyqg8EL3FZ2vF4iw9IS44C9TYe_owYw9ZIUO22bpXpm5le1ty405da4kRpuCzOoSdYJSxMS3v8Svr8o1II7-edBmohguTxKAnA8whaa97ufTXIzYWfuiGF0Mibx_1qUdagZl"/>
-</div>
+<div class="flex items-center gap-2 sm:gap-stack-md">
+<a class="hidden sm:inline-block px-5 py-2 rounded-full bg-primary-container text-on-primary-container text-body-sm font-semibold hover:opacity-90 transition-all" href="trip-room.html">
+New Trip
+</a>
+<a class="w-10 h-10 rounded-full bg-surface-container-highest border-2 border-surface overflow-hidden shrink-0 shadow-sm" href="budget.html" title="Budget &amp; Profile">
+<img alt="User profile avatar" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA0GOIS0_JZtchA1ste3NXk59ZygjHeX57Sw5-DBIJEn_RAdCJAB7ta_uqPXjPCa5QFn5b_Ycsob6vbDT4YVj-LOwoNFMFTfdZnJniuvtUnbAzAukSQwyqg8EL3FZ2vF4iw9IS44C9TYe_owYw9ZIUO22bpXpm5le1ty405da4kRpuCzOoSdYJSxMS3v8Svr8o1II7-edBmohguTxKAnA8whaa97ufTXIzYWfuiGF0Mibx_1qUdagZl"/>
+</a>
 </div>
 </header>
+
 <!-- Scrollable Dashboard Content -->
-<main class="flex-1 overflow-y-auto px-margin-desktop py-stack-lg pb-32">
+<main class="flex-1 md:overflow-y-auto px-5 md:px-margin-desktop py-6 md:py-stack-lg pb-36">
 <!-- Context Header -->
-<div class="flex justify-between items-end mb-stack-lg">
+<div class="flex flex-col md:flex-row md:justify-between md:items-end gap-4 mb-stack-lg">
 <div>
-<div class="flex items-center gap-unit mb-2">
-<span class="px-2 py-1 bg-tertiary-container text-on-tertiary text-label-caps font-label-caps rounded-full">Planning Phase</span>
-<span class="text-body-sm font-body-sm text-on-surface-variant flex items-center gap-1"><span class="material-symbols-outlined text-[16px]">calendar_today</span> Oct 12 - Oct 20, 2024</span>
+<div class="flex flex-wrap items-center gap-2 mb-2">
+<span class="px-2.5 py-1 bg-tertiary-container text-on-tertiary text-label-caps rounded-full">Planning Phase</span>
+<span class="text-body-sm text-on-surface-variant flex items-center gap-1"><span class="material-symbols-outlined text-[16px]">calendar_today</span> Oct 12 - Oct 20, 2026</span>
 </div>
-<h2 class="text-display-lg font-display-lg text-primary">Bali Expedition</h2>
+<h2 class="text-headline-lg-mobile md:text-display-lg font-display-lg text-primary">Bali Expedition</h2>
 </div>
-<!-- Collaborators Avatar Stack -->
 <div class="flex items-center">
-<span class="text-body-sm font-body-sm text-on-surface-variant mr-4">4 Voting</span>
+<span class="text-body-sm text-on-surface-variant mr-3">4 Voting</span>
 <div class="flex -space-x-3">
-<img class="w-10 h-10 rounded-full border-2 border-surface shadow-sm object-cover" data-alt="A close up portrait of an Asian woman smiling in a bright, sunlit cafe. The aesthetic is warm and welcoming, fitting a modern light-mode travel app." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAi7UFhdxRo2uMuyozbl3dl1GaQywWe1RJwnw_TiklijXdoHj9wa5ug8XdK0iOX3Xe66HNMnp25bzks6PoLq-LpagbrSjXHr9zJpWMKMHDJNThp-KP_xEvtCEgaM45d4xS1Q_p_qCFvrDQ63pe90Gb8_uRc2Op-Me3e1av-bIaO_Z8mgmIdnxzHEcge29qimBHW9bN-hdzsPkww56U1LBauzCTJN9SsQYa2cq-tmW5EYXOuSj2n0SoJ"/>
-<img class="w-10 h-10 rounded-full border-2 border-surface shadow-sm object-cover" data-alt="A candid shot of a man wearing a casual linen shirt looking slightly off camera. The background is a blurred bright outdoor setting, keeping the tone light and professional." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAcWBeM3LTx1K10pxzI4n0RciZareTasxXW_MUEKR4Zo9EmhMMveuN0C3jFODtcaYY1MhIgk4FsWXECtAfAYJL0Vyzep2NwcoPWy0N76xBE9xIDRTvhAOVorUA5i3fmlynVbaWLNXCrF_IEf33g-kfyE_ZW4FX_ATVmlwCF2CZj4H1QpZWbF2XsyIDzsgXRFqajk46ydYKY_OyDFRtFBXc2HKvD8Za_3tM51RD-kGlFgU0WLIJErZ23"/>
-<img class="w-10 h-10 rounded-full border-2 border-surface shadow-sm object-cover" data-alt="A cheerful portrait of a person with stylish glasses against a clean white wall. The lighting is soft and even, highlighting a friendly collaborative mood." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBXjMc-TwVSDafm_PUOae_2bXMcOoKiyWxAK7vfIpuo7ufFeS3VhfP0rJd7SF9MKDK-ZwXOArUU45IuAMNjnwk4GQm0Lo_bkGdC5jZtYaQ3d9KP-Qr6vKJ98dmjSEhN7NRA-YbluvlnfktqdaQ1j8tgDJULoHExWpd-6QYmxzfPyLbw14hV-WzfBVTdMVM2R_vi1qG-_oRxvlNw254JLbJKcBUZScPvrfp3f5mrFkd4uZXy42TCaGrQ"/>
-<div class="w-10 h-10 rounded-full border-2 border-surface shadow-sm bg-surface-container-high flex items-center justify-center text-body-sm font-body-sm text-on-surface-variant z-10">+1</div>
+<img class="w-10 h-10 rounded-full border-2 border-surface shadow-sm object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAi7UFhdxRo2uMuyozbl3dl1GaQywWe1RJwnw_TiklijXdoHj9wa5ug8XdK0iOX3Xe66HNMnp25bzks6PoLq-LpagbrSjXHr9zJpWMKMHDJNThp-KP_xEvtCEgaM45d4xS1Q_p_qCFvrDQ63pe90Gb8_uRc2Op-Me3e1av-bIaO_Z8mgmIdnxzHEcge29qimBHW9bN-hdzsPkww56U1LBauzCTJN9SsQYa2cq-tmW5EYXOuSj2n0SoJ" alt="Voter 1"/>
+<img class="w-10 h-10 rounded-full border-2 border-surface shadow-sm object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAcWBeM3LTx1K10pxzI4n0RciZareTasxXW_MUEKR4Zo9EmhMMveuN0C3jFODtcaYY1MhIgk4FsWXECtAfAYJL0Vyzep2NwcoPWy0N76xBE9xIDRTvhAOVorUA5i3fmlynVbaWLNXCrF_IEf33g-kfyE_ZW4FX_ATVmlwCF2CZj4H1QpZWbF2XsyIDzsgXRFqajk46ydYKY_OyDFRtFBXc2HKvD8Za_3tM51RD-kGlFgU0WLIJErZ23" alt="Voter 2"/>
+<img class="w-10 h-10 rounded-full border-2 border-surface shadow-sm object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBXjMc-TwVSDafm_PUOae_2bXMcOoKiyWxAK7vfIpuo7ufFeS3VhfP0rJd7SF9MKDK-ZwXOArUU45IuAMNjnwk4GQm0Lo_bkGdC5jZtYaQ3d9KP-Qr6vKJ98dmjSEhN7NRA-YbluvlnfktqdaQ1j8tgDJULoHExWpd-6QYmxzfPyLbw14hV-WzfBVTdMVM2R_vi1qG-_oRxvlNw254JLbJKcBUZScPvrfp3f5mrFkd4uZXy42TCaGrQ" alt="Voter 3"/>
+<div class="w-10 h-10 rounded-full border-2 border-surface shadow-sm bg-surface-container-high flex items-center justify-center text-body-sm text-on-surface-variant z-10">+1</div>
 </div>
 </div>
 </div>
+
 <!-- Itinerary Tabs -->
-<div class="flex items-center gap-stack-sm mb-stack-lg border-b border-surface-variant pb-unit overflow-x-auto hide-scrollbar">
-<button class="px-6 py-3 border-b-2 border-primary text-primary font-bold text-body-md font-body-md whitespace-nowrap">Day 1: Arrival & Ubud</button>
-<button class="px-6 py-3 border-b-2 border-transparent text-on-surface-variant hover:text-primary transition-colors text-body-md font-body-md whitespace-nowrap">Day 2: Cultural Immersion</button>
-<button class="px-6 py-3 border-b-2 border-transparent text-on-surface-variant hover:text-primary transition-colors text-body-md font-body-md whitespace-nowrap">Day 3: Coastal Exploration</button>
-<button class="px-6 py-3 border-b-2 border-transparent text-on-surface-variant hover:text-primary transition-colors text-body-md font-body-md whitespace-nowrap">Day 4: Departure</button>
+<div class="flex items-center gap-2 mb-stack-lg border-b border-surface-variant pb-1 overflow-x-auto" id="dayTabsBar">
+<button class="day-tab px-5 py-3 border-b-2 border-primary text-primary font-bold text-body-sm sm:text-body-md whitespace-nowrap" data-day="0" onclick="selectDay(0)" type="button">Day 1: Arrival &amp; Ubud</button>
+<button class="day-tab px-5 py-3 border-b-2 border-transparent text-on-surface-variant hover:text-primary transition-colors text-body-sm sm:text-body-md whitespace-nowrap" data-day="1" onclick="selectDay(1)" type="button">Day 2: Cultural Immersion</button>
+<button class="day-tab px-5 py-3 border-b-2 border-transparent text-on-surface-variant hover:text-primary transition-colors text-body-sm sm:text-body-md whitespace-nowrap" data-day="2" onclick="selectDay(2)" type="button">Day 3: Coastal Exploration</button>
+<button class="day-tab px-5 py-3 border-b-2 border-transparent text-on-surface-variant hover:text-primary transition-colors text-body-sm sm:text-body-md whitespace-nowrap" data-day="3" onclick="selectDay(3)" type="button">Day 4: Departure</button>
 </div>
-<!-- Multi-Column Grid (Bento/Card Layout) -->
-<div class="grid grid-cols-1 xl:grid-cols-3 gap-gutter">
-<!-- Column 1: Visiting Places (Teal Accent) -->
-<div class="flex flex-col gap-stack-md">
-<h3 class="text-headline-md font-headline-md text-on-surface flex items-center gap-2">
-<span class="material-symbols-outlined text-on-tertiary-container">landscape</span>
-                        Visiting Places
-                    </h3>
-<!-- Card 1 -->
-<div class="bg-surface-container-lowest rounded-xl overflow-hidden shadow-[0px_4px_20px_rgba(10,25,47,0.05)] border-l-4 border-on-tertiary-container hover:shadow-[0px_8px_30px_rgba(10,25,47,0.12)] transition-shadow duration-300 flex flex-col group">
-<div class="relative h-48 w-full overflow-hidden">
-<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A breathtaking, wide-angle shot of the Tegalalang Rice Terraces in Bali under bright morning sunlight. The vibrant greens contrast sharply with a clear blue sky, emphasizing a spacious, premium travel aesthetic suitable for a modern UI layout." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCjiO-aI1vyG-uyhXQTDIVYrEzg5TdrtC1qU6ATy2u8KFk7HIA9kyrlB7OXKBI_mDktAleO6QD8Jkqbm1Brg0KECx9Kc2drD5Cs-TxIhOckhyCVnW6rO9LDW3Wud5k3jMh00eIw8q3rSWQqRw_PlTOw3YY4r8x-Xusu3dQJhi6S2U8bgOqQaxrlGmPH-cInlC840roJCbxOSgS7T3ozOV4q7BOzuRoG7kzJCkywpumsosE9nRpPLIb6"/>
-<div class="absolute top-3 right-3 bg-surface-container-lowest/90 backdrop-blur-sm px-2 py-1 rounded-full flex items-center gap-1 shadow-sm">
-<span class="material-symbols-outlined text-[16px] text-primary">star</span>
-<span class="text-mono-data font-mono-data text-primary">4.8</span>
-</div>
-</div>
-<div class="p-4 flex-1 flex flex-col">
-<div class="flex justify-between items-start mb-2">
-<h4 class="text-body-lg font-headline-md font-semibold text-on-surface">Tegalalang Rice Terrace</h4>
-<span class="text-mono-data font-mono-data text-on-surface-variant bg-surface-container px-2 py-1 rounded-md">$15/pax</span>
-</div>
-<p class="text-body-sm font-body-sm text-on-surface-variant line-clamp-2 mb-4">Iconic tiered rice paddies offering stunning valley views and scenic walking paths. Best visited early morning to avoid crowds.</p>
-<!-- Voting UI -->
-<div class="mt-auto pt-4 border-t border-surface-variant flex items-center justify-between">
-<div class="flex items-center gap-2">
-<button class="w-10 h-10 rounded-full flex items-center justify-center bg-primary-fixed text-on-primary-fixed hover:bg-primary-fixed-dim transition-colors">
-<span class="material-symbols-outlined fill text-[20px]">thumb_up</span>
-</button>
-<button class="w-10 h-10 rounded-full flex items-center justify-center bg-surface-container-high text-on-surface-variant hover:bg-surface-variant transition-colors">
-<span class="material-symbols-outlined text-[20px]">thumb_down</span>
-</button>
-</div>
-<div class="flex flex-col items-end">
-<span class="text-label-caps font-label-caps text-on-tertiary-container">Consensus Reached</span>
-<span class="text-body-sm font-body-sm text-on-surface font-semibold">4/4 Voted Yes</span>
-</div>
-</div>
-</div>
-</div>
-</div>
-<!-- Column 2: Eating Places (Coral Accent) -->
-<div class="flex flex-col gap-stack-md">
-<h3 class="text-headline-md font-headline-md text-on-surface flex items-center gap-2">
-<span class="material-symbols-outlined text-secondary-container">restaurant</span>
-                        Eating Places
-                    </h3>
-<!-- Card 2 -->
-<div class="bg-surface-container-lowest rounded-xl overflow-hidden shadow-[0px_4px_20px_rgba(10,25,47,0.05)] border-l-4 border-secondary-container hover:shadow-[0px_8px_30px_rgba(10,25,47,0.12)] transition-shadow duration-300 flex flex-col group">
-<div class="relative h-48 w-full overflow-hidden">
-<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A beautifully plated fine dining dish at Locavore restaurant in Bali, featuring vibrant, meticulously arranged local ingredients. The lighting is soft and directional, creating an elegant, high-end gastronomic mood against a crisp, clean table setting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBkL2GiC6YBZVErIIXQTDpEDS2GdGKkNdEpMNlWq-o8dBps6gL474yvNoIwJI4lUfSjEnDdIEnNrmzyhi3kvCPcsjdYBu6143o687OY6XwIqP-zOw6x3yCg5XfpH_doDQdoC_8QUGksgMhhb50u6MCXnTaBNVCUq3IW4NyJiK18S82czL1GC-ematjrGcEP4dSHuf8ueP5HuUGkz8_uYAogPzXUYfxQw10EKeYmgcj8Fb4nDk5IMfWm"/>
-<div class="absolute top-3 right-3 bg-surface-container-lowest/90 backdrop-blur-sm px-2 py-1 rounded-full flex items-center gap-1 shadow-sm">
-<span class="material-symbols-outlined text-[16px] text-primary">star</span>
-<span class="text-mono-data font-mono-data text-primary">4.9</span>
-</div>
-</div>
-<div class="p-4 flex-1 flex flex-col">
-<div class="flex justify-between items-start mb-2">
-<h4 class="text-body-lg font-headline-md font-semibold text-on-surface">Locavore</h4>
-<span class="text-mono-data font-mono-data text-on-surface-variant bg-surface-container px-2 py-1 rounded-md">$$$$</span>
-</div>
-<p class="text-body-sm font-body-sm text-on-surface-variant line-clamp-2 mb-4">Renowned fine dining experience focusing strictly on locally sourced Indonesian ingredients. Reservations required months in advance.</p>
-<!-- Voting UI -->
-<div class="mt-auto pt-4 border-t border-surface-variant flex items-center justify-between">
-<div class="flex items-center gap-2">
-<button class="w-10 h-10 rounded-full flex items-center justify-center bg-surface-container-high text-on-surface-variant hover:bg-surface-variant transition-colors">
-<span class="material-symbols-outlined text-[20px]">thumb_up</span>
-</button>
-<button class="w-10 h-10 rounded-full flex items-center justify-center bg-error-container text-on-error-container hover:bg-secondary-fixed transition-colors">
-<span class="material-symbols-outlined fill text-[20px]">thumb_down</span>
-</button>
-</div>
-<div class="flex flex-col items-end">
-<span class="text-label-caps font-label-caps text-error">Contested</span>
-<span class="text-body-sm font-body-sm text-on-surface font-semibold">2/4 Voted No</span>
-</div>
-</div>
-</div>
-</div>
-</div>
-<!-- Column 3: Resting Places (Navy Accent) -->
-<div class="flex flex-col gap-stack-md">
-<h3 class="text-headline-md font-headline-md text-on-surface flex items-center gap-2">
-<span class="material-symbols-outlined text-primary-container">bed</span>
-                        Resting Places
-                    </h3>
-<!-- Card 3 -->
-<div class="bg-surface-container-lowest rounded-xl overflow-hidden shadow-[0px_4px_20px_rgba(10,25,47,0.05)] border-l-4 border-primary-container hover:shadow-[0px_8px_30px_rgba(10,25,47,0.12)] transition-shadow duration-300 flex flex-col group relative">
-<!-- Presence Indicator Glow (subtle) -->
-<div class="absolute inset-0 ring-2 ring-primary-fixed-dim rounded-xl pointer-events-none z-10"></div>
-<div class="relative h-48 w-full overflow-hidden">
-<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A luxurious private villa pool in Ubud, surrounded by lush tropical jungle foliage. The image is brightly lit, showcasing crisp white sun loungers and clear turquoise water, evoking a premium, relaxing travel experience in a modern UI context." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAKEB9WkadNWO1jCntN0PXEPL8JFqQYJGzdBc5xp62F61b8BuM81jS5IF1IJQ-N-F4ukdefwVT2jNZN-HNeS261uqcuzG27pIMtLXUeYSHLywqGZvjtEI93a9NkTahWaJfMd53Eo2Buv2kTNmKS08H_ttV3VrtFV5oiP_EurATJecF7iZI4L2IJngTnp99oJ2YEbSPrCWCDT8VgN5Sz2v03bIZe9GH7Kwx2Kbf824XrM0DZxWBu7skt"/>
-<div class="absolute top-3 left-3 bg-primary-fixed text-on-primary-fixed px-2 py-1 rounded-md flex items-center gap-1 shadow-sm text-label-caps font-label-caps">
-<span class="material-symbols-outlined text-[14px]">edit</span> Sarah is viewing
-                            </div>
-</div>
-<div class="p-4 flex-1 flex flex-col">
-<div class="flex justify-between items-start mb-2">
-<h4 class="text-body-lg font-headline-md font-semibold text-on-surface">Viceroy Bali Villa</h4>
-<span class="text-mono-data font-mono-data text-on-surface-variant bg-surface-container px-2 py-1 rounded-md">$450/nt</span>
-</div>
-<p class="text-body-sm font-body-sm text-on-surface-variant line-clamp-2 mb-4">Luxury private pool villas offering absolute privacy and sweeping views of the Petanu River gorge.</p>
-<!-- Voting UI -->
-<div class="mt-auto pt-4 border-t border-surface-variant flex items-center justify-between">
-<div class="flex items-center gap-2">
-<button class="w-10 h-10 rounded-full flex items-center justify-center bg-primary-fixed text-on-primary-fixed hover:bg-primary-fixed-dim transition-colors">
-<span class="material-symbols-outlined fill text-[20px]">thumb_up</span>
-</button>
-<button class="w-10 h-10 rounded-full flex items-center justify-center bg-surface-container-high text-on-surface-variant hover:bg-surface-variant transition-colors">
-<span class="material-symbols-outlined text-[20px]">thumb_down</span>
-</button>
-</div>
-<div class="flex flex-col items-end">
-<span class="text-label-caps font-label-caps text-on-surface-variant">Pending Votes</span>
-<span class="text-body-sm font-body-sm text-on-surface font-semibold">3/4 Voted Yes</span>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div>
+
+<!-- Multi-Column Grid -->
+<div class="grid grid-cols-1 xl:grid-cols-3 gap-gutter" id="votingColumnsGrid"></div>
 </main>
-<!-- Sticky Floating Action Bar (Bottom Right Golden Zone) -->
-<div class="fixed bottom-margin-desktop right-margin-desktop bg-surface-container-lowest/80 backdrop-blur-md p-2 pl-6 rounded-full shadow-[0px_8px_30px_rgba(10,25,47,0.12)] flex items-center gap-stack-md z-50 border border-surface-variant">
-<div class="flex flex-col">
-<span class="text-body-sm font-body-sm text-on-surface font-semibold">Ready to book?</span>
-<span class="text-label-caps font-label-caps text-on-surface-variant">12 of 15 items reached consensus</span>
+
+<!-- Sticky Floating Action Bar -->
+<div class="fixed bottom-20 md:bottom-8 right-4 md:right-10 bg-surface-container-lowest/95 backdrop-blur-md p-2 pl-5 rounded-full shadow-[0px_8px_30px_rgba(10,25,47,0.12)] flex items-center gap-3 sm:gap-stack-md z-40 border border-surface-variant max-w-[calc(100vw-2rem)]">
+<div class="flex flex-col min-w-0">
+<span class="text-body-sm text-on-surface font-semibold truncate">Ready to book?</span>
+<span class="text-[11px] sm:text-label-caps text-on-surface-variant truncate" id="consensusSummaryText">1 of 3 reached consensus</span>
 </div>
-<!-- Primary Coral Button as per Style Guide -->
-<button class="px-8 py-3 rounded-full bg-[#FF6F61] text-white text-body-md font-body-md font-bold shadow-md hover:shadow-lg hover:-translate-y-0.5 transition-all flex items-center gap-2">
-                Finalize Itinerary
-                <span class="material-symbols-outlined">arrow_forward</span>
+<button class="px-5 sm:px-7 py-2.5 sm:py-3 rounded-full bg-[#FF6F61] text-white text-body-sm sm:text-body-md font-bold shadow-md hover:shadow-lg hover:-translate-y-0.5 transition-all flex items-center gap-2 shrink-0" onclick="openFinalizeModal()" type="button">
+Finalize Itinerary
+<span class="material-symbols-outlined text-[20px]">arrow_forward</span>
 </button>
 </div>
 </div>
+
+<!-- Mobile Bottom Navigation -->
+<nav class="md:hidden fixed bottom-0 inset-x-0 z-50 bg-surface-container-lowest border-t border-surface-variant flex justify-around items-center py-2 px-2">
+<a class="flex flex-col items-center text-on-surface-variant text-[11px]" href="index.html"><span class="material-symbols-outlined text-[20px]">map</span>Trips</a>
+<a class="flex flex-col items-center text-on-surface-variant text-[11px]" href="trip-room.html"><span class="material-symbols-outlined text-[20px]">group</span>Room</a>
+<a class="flex flex-col items-center text-secondary font-bold text-[11px]" href="voting.html"><span class="material-symbols-outlined fill text-[20px]">how_to_vote</span>Voting</a>
+<a class="flex flex-col items-center text-on-surface-variant text-[11px]" href="budget.html"><span class="material-symbols-outlined text-[20px]">payments</span>Budget</a>
+</nav>
+
+<!-- Finalize Modal -->
+<div class="fixed inset-0 bg-black/40 backdrop-blur-xs z-50 hidden items-center justify-center p-4" id="finalizeModal">
+<div class="bg-surface-container-lowest rounded-2xl max-w-md w-full p-6 shadow-xl border border-surface-variant">
+<div class="flex justify-between items-center mb-3">
+<h3 class="text-headline-md font-headline-md text-primary">Itinerary Summary</h3>
+<button class="p-1 rounded-full hover:bg-surface-container" onclick="closeFinalizeModal()" type="button"><span class="material-symbols-outlined">close</span></button>
+</div>
+<div class="flex flex-col gap-2.5 mb-5 text-body-sm" id="finalizeSummaryBody"></div>
+<div class="flex justify-end gap-2">
+<button class="px-4 py-2 rounded-full text-body-sm text-on-surface-variant hover:bg-surface-container" onclick="closeFinalizeModal()" type="button">Keep Voting</button>
+<a class="px-5 py-2 rounded-full bg-[#00948d] text-white text-body-sm font-semibold" href="budget.html">Proceed to Budget</a>
+</div>
+</div>
+</div>
+
+<script>
+const VOTE_KEY = 'oomechala_votes_v1';
+const TOTAL_VOTERS = 4;
+
+const defaultItems = [
+  {
+    id: 'visit-1',
+    day: 0,
+    category: 'Visiting Places',
+    icon: 'landscape',
+    accent: 'border-on-tertiary-container',
+    iconColor: 'text-on-tertiary-container',
+    title: 'Tegalalang Rice Terrace',
+    cost: '$15/pax',
+    rating: '4.8',
+    desc: 'Iconic tiered rice paddies offering stunning valley views and scenic walking paths. Best visited early morning to avoid crowds.',
+    image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuCjiO-aI1vyG-uyhXQTDIVYrEzg5TdrtC1qU6ATy2u8KFk7HIA9kyrlB7OXKBI_mDktAleO6QD8Jkqbm1Brg0KECx9Kc2drD5Cs-TxIhOckhyCVnW6rO9LDW3Wud5k3jMh00eIw8q3rSWQqRw_PlTOw3YY4r8x-Xusu3dQJhi6S2U8bgOqQaxrlGmPH-cInlC840roJCbxOSgS7T3ozOV4q7BOzuRoG7kzJCkywpumsosE9nRpPLIb6',
+    yesVotes: 4,
+    noVotes: 0,
+    userVote: 'up',
+    presence: ''
+  },
+  {
+    id: 'eat-1',
+    day: 0,
+    category: 'Eating Places',
+    icon: 'restaurant',
+    accent: 'border-secondary-container',
+    iconColor: 'text-secondary-container',
+    title: 'Locavore',
+    cost: '$$$$',
+    rating: '4.9',
+    desc: 'Renowned fine dining experience focusing strictly on locally sourced Indonesian ingredients. Reservations required months in advance.',
+    image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuBkL2GiC6YBZVErIIXQTDpEDS2GdGKkNdEpMNlWq-o8dBps6gL474yvNoIwJI4lUfSjEnDdIEnNrmzyhi3kvCPcsjdYBu6143o687OY6XwIqP-zOw6x3yCg5XfpH_doDQdoC_8QUGksgMhhb50u6MCXnTaBNVCUq3IW4NyJiK18S82czL1GC-ematjrGcEP4dSHuf8ueP5HuUGkz8_uYAogPzXUYfxQw10EKeYmgcj8Fb4nDk5IMfWm',
+    yesVotes: 2,
+    noVotes: 2,
+    userVote: 'down',
+    presence: ''
+  },
+  {
+    id: 'rest-1',
+    day: 0,
+    category: 'Resting Places',
+    icon: 'bed',
+    accent: 'border-primary-container',
+    iconColor: 'text-primary-container',
+    title: 'Viceroy Bali Villa',
+    cost: '$450/nt',
+    rating: '4.9',
+    desc: 'Luxury private pool villas offering absolute privacy and sweeping views of the Petanu River gorge.',
+    image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuAKEB9WkadNWO1jCntN0PXEPL8JFqQYJGzdBc5xp62F61b8BuM81jS5IF1IJQ-N-F4ukdefwVT2jNZN-HNeS261uqcuzG27pIMtLXUeYSHLywqGZvjtEI93a9NkTahWaJfMd53Eo2Buv2kTNmKS08H_ttV3VrtFV5oiP_EurATJecF7iZI4L2IJngTnp99oJ2YEbSPrCWCDT8VgN5Sz2v03bIZe9GH7Kwx2Kbf824XrM0DZxWBu7skt',
+    yesVotes: 3,
+    noVotes: 1,
+    userVote: 'up',
+    presence: 'Sarah is viewing'
+  }
+];
+
+let voteItems = JSON.parse(localStorage.getItem(VOTE_KEY) || 'null') || JSON.parse(JSON.stringify(defaultItems));
+let activeDay = 0;
+
+function saveVotes() {
+  localStorage.setItem(VOTE_KEY, JSON.stringify(voteItems));
+}
+
+function selectDay(dayIndex) {
+  activeDay = dayIndex;
+  document.querySelectorAll('.day-tab').forEach((btn, idx) => {
+    btn.className = idx === dayIndex
+      ? 'day-tab px-5 py-3 border-b-2 border-primary text-primary font-bold text-body-sm sm:text-body-md whitespace-nowrap'
+      : 'day-tab px-5 py-3 border-b-2 border-transparent text-on-surface-variant hover:text-primary transition-colors text-body-sm sm:text-body-md whitespace-nowrap';
+  });
+  renderVotingCards();
+}
+
+function castVote(id, dir) {
+  const item = voteItems.find(x => x.id === id);
+  if (!item) return;
+
+  if (item.userVote === dir) {
+    if (dir === 'up') item.yesVotes = Math.max(0, item.yesVotes - 1);
+    else item.noVotes = Math.max(0, item.noVotes - 1);
+    item.userVote = null;
+  } else {
+    if (item.userVote === 'up') item.yesVotes = Math.max(0, item.yesVotes - 1);
+    if (item.userVote === 'down') item.noVotes = Math.max(0, item.noVotes - 1);
+
+    if (dir === 'up') item.yesVotes = Math.min(TOTAL_VOTERS, item.yesVotes + 1);
+    else item.noVotes = Math.min(TOTAL_VOTERS, item.noVotes + 1);
+    item.userVote = dir;
+  }
+
+  saveVotes();
+  renderVotingCards();
+}
+
+function getStatusMeta(item) {
+  if (item.yesVotes >= TOTAL_VOTERS) {
+    return { label: 'Consensus Reached', color: 'text-on-tertiary-container', countText: `${item.yesVotes}/${TOTAL_VOTERS} Voted Yes`, consensus: true };
+  }
+  if (item.noVotes >= 2) {
+    return { label: 'Contested', color: 'text-error', countText: `${item.noVotes}/${TOTAL_VOTERS} Voted No`, consensus: false };
+  }
+  return { label: 'Pending Votes', color: 'text-on-surface-variant', countText: `${item.yesVotes}/${TOTAL_VOTERS} Voted Yes`, consensus: false };
+}
+
+function renderVotingCards() {
+  const q = (document.getElementById('itinerarySearch')?.value || '').trim().toLowerCase();
+  const grid = document.getElementById('votingColumnsGrid');
+  const dayPool = activeDay === 0 ? voteItems : voteItems.map(item => ({
+    ...item,
+    day: activeDay
+  }));
+
+  const filtered = dayPool.filter(item =>
+    !q || item.title.toLowerCase().includes(q) || item.desc.toLowerCase().includes(q) || item.category.toLowerCase().includes(q)
+  );
+
+  const columns = [
+    { title: 'Visiting Places', icon: 'landscape', color: 'text-on-tertiary-container', accent: 'border-on-tertiary-container' },
+    { title: 'Eating Places', icon: 'restaurant', color: 'text-secondary-container', accent: 'border-secondary-container' },
+    { title: 'Resting Places', icon: 'bed', color: 'text-primary-container', accent: 'border-primary-container' }
+  ];
+
+  grid.innerHTML = columns.map(col => {
+    const cards = filtered.filter(i => i.category === col.title).map(item => {
+      const status = getStatusMeta(item);
+      const upActive = item.userVote === 'up';
+      const downActive = item.userVote === 'down';
+      return `
+        <div class="bg-surface-container-lowest rounded-xl overflow-hidden shadow-[0px_4px_20px_rgba(10,25,47,0.05)] border-l-4 ${col.accent} hover:shadow-[0px_8px_30px_rgba(10,25,47,0.12)] transition-shadow duration-300 flex flex-col group relative">
+          <div class="relative h-48 w-full overflow-hidden">
+            <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="${item.image}" alt="${item.title}"/>
+            ${item.presence ? `<div class="absolute top-3 left-3 bg-primary-fixed text-on-primary-fixed px-2.5 py-1 rounded-md flex items-center gap-1 shadow-sm text-label-caps"><span class="material-symbols-outlined text-[14px]">edit</span>${item.presence}</div>` : ''}
+            <div class="absolute top-3 right-3 bg-surface-container-lowest/90 backdrop-blur-sm px-2.5 py-1 rounded-full flex items-center gap-1 shadow-sm">
+              <span class="material-symbols-outlined text-[16px] text-primary">star</span>
+              <span class="text-mono-data text-primary">${item.rating}</span>
+            </div>
+          </div>
+          <div class="p-4 flex-1 flex flex-col">
+            <div class="flex justify-between items-start gap-2 mb-2">
+              <h4 class="text-body-lg font-semibold text-on-surface">${item.title}</h4>
+              <span class="text-mono-data text-on-surface-variant bg-surface-container px-2 py-1 rounded-md shrink-0">${item.cost}</span>
+            </div>
+            <p class="text-body-sm text-on-surface-variant line-clamp-2 mb-4">${item.desc}</p>
+            <div class="mt-auto pt-4 border-t border-surface-variant flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <button class="w-10 h-10 rounded-full flex items-center justify-center transition-colors ${upActive ? 'bg-primary-fixed text-on-primary-fixed' : 'bg-surface-container-high text-on-surface-variant hover:bg-surface-variant'}" onclick="castVote('${item.id}', 'up')" type="button" title="Vote Yes">
+                  <span class="material-symbols-outlined ${upActive ? 'fill' : ''} text-[20px]">thumb_up</span>
+                </button>
+                <button class="w-10 h-10 rounded-full flex items-center justify-center transition-colors ${downActive ? 'bg-error-container text-on-error-container' : 'bg-surface-container-high text-on-surface-variant hover:bg-surface-variant'}" onclick="castVote('${item.id}', 'down')" type="button" title="Vote No">
+                  <span class="material-symbols-outlined ${downActive ? 'fill' : ''} text-[20px]">thumb_down</span>
+                </button>
+              </div>
+              <div class="flex flex-col items-end">
+                <span class="text-label-caps ${status.color}">${status.label}</span>
+                <span class="text-body-sm text-on-surface font-semibold">${status.countText}</span>
+              </div>
+            </div>
+          </div>
+        </div>`;
+    }).join('');
+
+    return `
+      <div class="flex flex-col gap-stack-md">
+        <h3 class="text-headline-md font-headline-md text-on-surface flex items-center gap-2">
+          <span class="material-symbols-outlined ${col.color}">${col.icon}</span>
+          ${col.title}
+        </h3>
+        ${cards || '<div class="bg-surface-container-lowest rounded-xl p-6 text-center text-body-sm text-on-surface-variant border border-surface-variant">No matching items in this category.</div>'}
+      </div>`;
+  }).join('');
+
+  const agreed = voteItems.filter(i => i.yesVotes >= TOTAL_VOTERS).length;
+  document.getElementById('consensusSummaryText').textContent = `${agreed} of ${voteItems.length} items reached consensus`;
+}
+
+function openFinalizeModal() {
+  const agreed = voteItems.filter(i => i.yesVotes >= TOTAL_VOTERS);
+  const contested = voteItems.filter(i => i.noVotes >= 2);
+  document.getElementById('finalizeSummaryBody').innerHTML = `
+    <div class="p-3 rounded-xl bg-surface-container-low border border-surface-variant">
+      <p class="font-semibold text-on-surface mb-1">Approved (${agreed.length})</p>
+      <p class="text-on-surface-variant">${agreed.length ? agreed.map(x => x.title).join(', ') : 'None yet'}</p>
+    </div>
+    <div class="p-3 rounded-xl bg-error-container/50 border border-error/20">
+      <p class="font-semibold text-error mb-1">Contested (${contested.length})</p>
+      <p class="text-on-error-container">${contested.length ? contested.map(x => x.title).join(', ') : 'None'}</p>
+    </div>`;
+  const m = document.getElementById('finalizeModal');
+  m.classList.remove('hidden');
+  m.classList.add('flex');
+}
+
+function closeFinalizeModal() {
+  const m = document.getElementById('finalizeModal');
+  m.classList.add('hidden');
+  m.classList.remove('flex');
+}
+
+function resetVotingDemo() {
+  localStorage.removeItem(VOTE_KEY);
+  voteItems = JSON.parse(JSON.stringify(defaultItems));
+  renderVotingCards();
+}
+
+function copyInviteLink() {
+  if (navigator.clipboard) navigator.clipboard.writeText(window.location.href);
+  alert('Voting link copied to clipboard!');
+}
+
+renderVotingCards();
+</script>
 </body></html>
