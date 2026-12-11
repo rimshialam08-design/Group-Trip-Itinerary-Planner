@@ -23,8 +23,9 @@ Planning group travel is traditionally plagued by decision fatigue, scattered ch
 
 **Prerequisites**
 - Python 3.9+
-- A modern web browser (and Git for version control)
+- A modern web browser
 
 **Run the Web App Locally**
 ```bash
+cd Group-Trip-Itinerary-Planner
 python -m http.server 8000
