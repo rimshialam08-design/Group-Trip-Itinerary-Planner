@@ -16,16 +16,39 @@ Ask the user for any missing information in one concise message:
 
 ## Step 2: Run Consensus Destination Ranking
 When destination choices and traveler preferences are provided:
-1. Build the JSON payload and execute `python scripts/vote_ranker.py '<json_input>'` (or pass a `.json` file path).
+1. Build the JSON payload and execute `python scripts/vote_ranker.py '<json_input>'` (or pass a `.json` file path):
+   ```json
+   {
+     "destinations": [
+       {"name": "Manali", "estimated_cost_per_person": 8000}
+     ],
+     "voters": [
+       {"name": "Rimshi", "rankings": ["Manali"], "max_budget": 9000}
+     ]
+   }
+   ```
 2. Present the ranked destinations, consensus scores, and any budget warnings where a destination's estimated per-person cost exceeds a traveler's cap.
 
 ## Step 3: Validate with Live Tools & Generate Itinerary
 For the winning destination:
-- **Weather Forecast:** Use available weather tools (such as AccuWeather) to check conditions for the travel dates and note packing or schedule adjustments.
-- **Places & Reviews:** Use available Maps or destination tools (such as Google Maps) to verify real attractions, transit options, and top-rated restaurants within the group's budget.
-- Generate a structured day-by-day itinerary with estimated per-person daily costs.
+
+Weather Forecast: Use available weather tools (such as AccuWeather) to check conditions for the travel dates and note packing or schedule adjustments.
+
+Places & Reviews: Use available Maps or destination tools (such as Google Maps) to verify real attractions, transit options, and top-rated restaurants within the group's budget. (If those external tools are unavailable, clearly note what to verify live before booking.)
+
+Generate a structured day-by-day itinerary with estimated per-person daily costs.
 
 ## Step 4: Calculate Per-Person Budget & Settlements
 Whenever shared expenses or trip cost estimates are provided:
-1. Execute `python scripts/budget_split.py '<json_input>'` (or pass a `.json` file path) to compute each member's total paid, fair share, net balance, and the minimum peer-to-peer transfers needed to settle up.
-2. Output a clear balance summary and exact payment instructions (e.g., `Member A pays Member B: 1,250`).
+
+Execute python scripts/budget_split.py '<json_input>' (or pass a .json file path) to compute each member's total paid, fair share, net balance, and the minimum peer-to-peer transfers needed to settle up:
+
+```json
+{
+  "members": ["Rimshi", "Aman"],
+  "expenses": [
+    {"item": "Hotel", "amount": 6000, "paid_by": "Rimshi", "split_between": ["Rimshi", "Aman"]}
+  ]
+}
+```
+Output a clear balance summary and exact payment instructions (e.g., Member A pays Member B: 1,250).
