@@ -1,5 +1,4 @@
 <!DOCTYPE html>
-
 <html class="light" lang="en"><head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
@@ -7,7 +6,6 @@
 <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
 <script id="tailwind-config">
         tailwind.config = {
           darkMode: "class",
@@ -99,7 +97,7 @@
                       "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
                       "headline-lg-mobile": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700"}]
               }
-            },
+            }
           }
         }
     </script>
@@ -116,12 +114,13 @@
         }
     </style>
 </head>
-<body class="bg-surface text-on-surface font-body-md h-screen flex overflow-hidden">
-<!-- SideNavBar -->
-<nav class="bg-surface-container-lowest dark:bg-surface-container-low shadow-md dark:shadow-none h-screen w-64 left-0 sticky flex flex-col py-stack-lg px-4 gap-stack-md z-50">
+<body class="bg-surface text-on-surface font-body-md min-h-screen lg:h-screen flex flex-col lg:flex-row lg:overflow-hidden pb-20 lg:pb-0">
+
+<!-- Desktop SideNavBar -->
+<nav class="bg-surface-container-lowest shadow-md h-screen w-64 sticky top-0 hidden lg:flex flex-col py-stack-lg px-4 gap-stack-md z-50 shrink-0">
 <div class="flex items-center gap-3 px-4 mb-stack-lg">
 <div class="w-10 h-10 rounded-full bg-secondary-container flex items-center justify-center shrink-0">
-<span class="material-symbols-outlined text-on-secondary-container" data-weight="fill" style="font-variation-settings: 'FILL' 1;">explore</span>
+<span class="material-symbols-outlined text-on-secondary-container" style="font-variation-settings: 'FILL' 1;">explore</span>
 </div>
 <div>
 <h1 class="text-headline-md font-headline-md text-secondary truncate">OOmechala</h1>
@@ -129,13 +128,11 @@
 </div>
 </div>
 <div class="flex-1 overflow-y-auto custom-scrollbar flex flex-col gap-unit">
-<!-- Active Tab -->
-<a class="flex items-center gap-3 px-4 py-3 bg-secondary-container text-on-secondary-container rounded-xl font-bold active:scale-98 transition-all duration-200" href="index.html">
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high active:scale-98 transition-all duration-200 rounded-xl" href="index.html">
 <span class="material-symbols-outlined">map</span>
 <span class="text-body-md font-body-md font-medium">My Trips</span>
 </a>
-<!-- Inactive Tabs -->
-<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high active:scale-98 transition-all duration-200 rounded-xl" href="trip-room.html">
+<a class="flex items-center gap-3 px-4 py-3 bg-secondary-container text-on-secondary-container rounded-xl font-bold active:scale-98 transition-all duration-200" href="trip-room.html">
 <span class="material-symbols-outlined">group</span>
 <span class="text-body-md font-body-md font-medium">Collaborators</span>
 </a>
@@ -153,146 +150,126 @@
 </a>
 </div>
 <div class="mt-auto flex flex-col gap-unit border-t border-outline-variant pt-stack-md">
-<button class="w-full flex items-center justify-center gap-2 px-4 py-2 rounded-full border border-on-tertiary-container text-on-tertiary-container hover:bg-surface-container-high transition-colors text-body-sm font-medium">
+<button class="w-full flex items-center justify-center gap-2 px-4 py-2 rounded-full border border-on-tertiary-container text-on-tertiary-container hover:bg-surface-container-high transition-colors text-body-sm font-medium" onclick="copyRoomInvite()" type="button">
 <span class="material-symbols-outlined text-sm">person_add</span>
-                Invite Friends
-            </button>
-<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high active:scale-98 transition-all duration-200 rounded-xl mt-2" href="#">
-<span class="material-symbols-outlined">help_outline</span>
-<span class="text-body-md font-body-md font-medium">Help</span>
-</a>
-<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high active:scale-98 transition-all duration-200 rounded-xl" href="#">
-<span class="material-symbols-outlined">logout</span>
-<span class="text-body-md font-body-md font-medium">Sign Out</span>
-</a>
+Invite Friends
+</button>
+<button class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high rounded-xl text-body-sm font-medium text-left" onclick="resetRoomDemo()" type="button">
+<span class="material-symbols-outlined">restart_alt</span>
+Reset Room Demo
+</button>
 </div>
 </nav>
+
 <!-- Main Workspace -->
-<main class="flex-1 flex flex-col h-screen relative bg-surface-bright">
+<main class="flex-1 flex flex-col lg:h-screen relative bg-surface-bright min-w-0">
 <!-- Top App Bar -->
-<header class="flex justify-between items-center px-margin-desktop py-4 w-full z-40 bg-surface-container-lowest shadow-[0px_4px_20px_rgba(10,25,47,0.05)] sticky top-0">
-<div class="flex items-center gap-4">
-<h2 class="text-headline-lg font-headline-lg text-primary tracking-tight">Bali Expedition</h2>
-<span class="px-2 py-1 bg-primary-fixed text-on-primary-fixed rounded-xl text-label-caps font-label-caps uppercase tracking-wider">Planning</span>
-</div>
-<div class="flex items-center gap-6">
-<!-- Avatar Stack -->
-<div class="flex -space-x-3">
-<img class="w-10 h-10 rounded-full border-2 border-surface-container-lowest object-cover z-30 relative" data-alt="A small, circular profile picture of a young professional woman with dark hair, smiling slightly, set against a soft, light-mode background. The aesthetic is clean, corporate, and soft-minimalist." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDfqg6B3U2bGtgGn_iOVq4j7quruADKJRSnzBDyxZmsWmxaBg0-31MCpFVwzguYrW2FthpJzM3naE2lDNgvPrmSLEFzV7OCtaf5j-OwXemf_ZMO57tm953wTSxNNzlUX8l5-vbqg6VO51hP09bx9QWyEaxocCpkyGWUjJhLCjuFG77ULkzzVKzdePdOFhnTxp7IqR1zGlyM6Y040DA5WoEwF4lfoCq6DjRfyAqunx6K_eLEZ6gBbHjw"/>
-<img class="w-10 h-10 rounded-full border-2 border-surface-container-lowest object-cover z-20 relative" data-alt="A small, circular profile picture of a young man with glasses, looking thoughtful, set against a pristine white background. Modern, soft-minimalist style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCHdE1atIfQyL8hi6ve0pE2ZWhCIWHTmdBMr9EqXmnLMJnbDbkmQq-on-5_leLQ7WWDjO0EAxPjiMFLtajfHnNrYUbQg5gGbjtkKDVb8ofmQ_I7m-xga1VKdOgJsWK0m0YYhEPi3eppaSiOktTleqaG6pkJzPM3y-yL9I-3HhegK_Pz6uGbgjtdiYMa3rcACmco4HN_-yGG2h_5282OZ8PjPaQBKZ3GRsKhheQx0G8xTQk9yU10S0OR"/>
-<img class="w-10 h-10 rounded-full border-2 border-surface-container-lowest object-cover z-10 relative" data-alt="A small, circular profile picture of an older woman with short grey hair, warm expression, light corporate background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBmmCvEzWrKxxZKG3JiY87OVNMWGCYuEIoBOl6cE2lz1CpeN0gk5jVeRFwSzwo2bwxzxp_P-rgBNLPXamqqQSxXFOX7e8EtoryNzw2-ZsiDnAjU8nZHXWchAaU9Y_A0tOHpkfAeQN_suzVSUu6jib70pYmyg5qyv-xptzlkiHsYUuHEkTJDcnOwDkMsMdABnX097hs0fxxqsb8RDbPOh1OS7nGlXyeAtGjmY3HRVgZrkyI2lqK5fdqn"/>
-<div class="w-10 h-10 rounded-full border-2 border-surface-container-lowest bg-surface-container-high flex items-center justify-center text-body-sm font-medium text-on-surface-variant z-0 relative">
-                        +2
-                    </div>
-</div>
+<header class="flex flex-wrap justify-between items-center gap-3 px-5 md:px-margin-desktop py-4 w-full z-40 bg-surface-container-lowest shadow-[0px_4px_20px_rgba(10,25,47,0.05)] sticky top-0">
 <div class="flex items-center gap-3">
-<button class="w-10 h-10 rounded-full hover:bg-surface-container-high flex items-center justify-center text-on-surface-variant transition-colors relative">
-<span class="material-symbols-outlined">notifications</span>
-<span class="absolute top-2 right-2 w-2 h-2 bg-secondary rounded-full"></span>
-</button>
-<button class="w-10 h-10 rounded-full hover:bg-surface-container-high flex items-center justify-center text-on-surface-variant transition-colors">
-<span class="material-symbols-outlined">settings</span>
-</button>
+<a class="lg:hidden p-1.5 rounded-lg hover:bg-surface-container text-on-surface" href="index.html" title="Back to My Trips">
+<span class="material-symbols-outlined">arrow_back</span>
+</a>
+<h2 class="text-xl md:text-headline-lg font-headline-lg text-primary tracking-tight">Bali Expedition</h2>
+<span class="px-2.5 py-1 bg-primary-fixed text-on-primary-fixed rounded-xl text-label-caps font-label-caps uppercase tracking-wider">Planning</span>
 </div>
+<div class="flex items-center gap-4 md:gap-6">
+<div class="hidden sm:flex -space-x-3">
+<img class="w-10 h-10 rounded-full border-2 border-surface-container-lowest object-cover z-30 relative" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDfqg6B3U2bGtgGn_iOVq4j7quruADKJRSnzBDyxZmsWmxaBg0-31MCpFVwzguYrW2FthpJzM3naE2lDNgvPrmSLEFzV7OCtaf5j-OwXemf_ZMO57tm953wTSxNNzlUX8l5-vbqg6VO51hP09bx9QWyEaxocCpkyGWUjJhLCjuFG77ULkzzVKzdePdOFhnTxp7IqR1zGlyM6Y040DA5WoEwF4lfoCq6DjRfyAqunx6K_eLEZ6gBbHjw" alt="Member 1"/>
+<img class="w-10 h-10 rounded-full border-2 border-surface-container-lowest object-cover z-20 relative" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCHdE1atIfQyL8hi6ve0pE2ZWhCIWHTmdBMr9EqXmnLMJnbDbkmQq-on-5_leLQ7WWDjO0EAxPjiMFLtajfHnNrYUbQg5gGbjtkKDVb8ofmQ_I7m-xga1VKdOgJsWK0m0YYhEPi3eppaSiOktTleqaG6pkJzPM3y-yL9I-3HhegK_Pz6uGbgjtdiYMa3rcACmco4HN_-yGG2h_5282OZ8PjPaQBKZ3GRsKhheQx0G8xTQk9yU10S0OR" alt="Member 2"/>
+<img class="w-10 h-10 rounded-full border-2 border-surface-container-lowest object-cover z-10 relative" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBmmCvEzWrKxxZKG3JiY87OVNMWGCYuEIoBOl6cE2lz1CpeN0gk5jVeRFwSzwo2bwxzxp_P-rgBNLPXamqqQSxXFOX7e8EtoryNzw2-ZsiDnAjU8nZHXWchAaU9Y_A0tOHpkfAeQN_suzVSUu6jib70pYmyg5qyv-xptzlkiHsYUuHEkTJDcnOwDkMsMdABnX097hs0fxxqsb8RDbPOh1OS7nGlXyeAtGjmY3HRVgZrkyI2lqK5fdqn" alt="Member 3"/>
+<div class="w-10 h-10 rounded-full border-2 border-surface-container-lowest bg-surface-container-high flex items-center justify-center text-body-sm font-medium text-on-surface-variant z-0 relative">+2</div>
+</div>
+<button class="px-3.5 py-1.5 rounded-full bg-secondary-container text-on-secondary-container text-xs font-bold hover:opacity-90" onclick="copyRoomInvite()" type="button">Invite</button>
 </div>
 </header>
+
 <!-- Multi-pane Content -->
-<div class="flex-1 flex overflow-hidden p-gutter gap-gutter bg-background">
+<div class="flex-1 flex flex-col lg:flex-row lg:overflow-hidden p-3 sm:p-4 md:p-gutter gap-gutter bg-background">
 <!-- Left Pane: Group Chat & Logistics -->
-<section class="flex-[3] flex flex-col bg-surface-container-lowest rounded-xl shadow-[0px_4px_20px_rgba(10,25,47,0.05)] overflow-hidden border border-surface-container-low">
+<section class="flex-[3] flex flex-col bg-surface-container-lowest rounded-xl shadow-[0px_4px_20px_rgba(10,25,47,0.05)] overflow-hidden border border-surface-container-low min-h-[460px] lg:min-h-0">
 <!-- Sticky Logistics Header -->
-<div class="bg-surface-container-low p-4 flex items-center justify-between border-b border-surface-container">
-<div class="flex items-center gap-4 flex-1">
-<div class="flex-1">
-<p class="text-label-caps font-label-caps text-on-surface-variant mb-1">Starting Point</p>
+<div class="bg-surface-container-low p-3.5 sm:p-4 flex items-center justify-between border-b border-surface-container gap-2">
+<div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 flex-1 min-w-0">
+<div class="flex-1 min-w-0">
+<p class="text-label-caps font-label-caps text-on-surface-variant mb-0.5">Starting Point</p>
 <div class="flex items-center gap-2">
-<span class="material-symbols-outlined text-outline">flight_takeoff</span>
-<span class="text-body-md font-body-md font-medium text-on-surface truncate">San Francisco (SFO)</span>
+<span class="material-symbols-outlined text-outline text-[20px]">flight_takeoff</span>
+<span class="text-body-sm sm:text-body-md font-medium text-on-surface truncate" id="originText">San Francisco (SFO)</span>
 </div>
 </div>
-<span class="material-symbols-outlined text-outline-variant px-4">arrow_forward</span>
-<div class="flex-1">
-<p class="text-label-caps font-label-caps text-on-surface-variant mb-1">Destination</p>
+<span class="hidden sm:inline material-symbols-outlined text-outline-variant">arrow_forward</span>
+<div class="flex-1 min-w-0">
+<p class="text-label-caps font-label-caps text-on-surface-variant mb-0.5">Destination</p>
 <div class="flex items-center gap-2">
-<span class="material-symbols-outlined text-secondary">flight_land</span>
-<span class="text-body-md font-body-md font-medium text-on-surface truncate">Bali, Indonesia (DPS)</span>
+<span class="material-symbols-outlined text-secondary text-[20px]">flight_land</span>
+<span class="text-body-sm sm:text-body-md font-medium text-on-surface truncate" id="destText">Bali, Indonesia (DPS)</span>
 </div>
 </div>
 </div>
-<button class="ml-4 p-2 rounded-full hover:bg-surface-container-high text-on-tertiary-container transition-colors">
+<button class="p-2 rounded-full hover:bg-surface-container-high text-on-tertiary-container transition-colors shrink-0" onclick="openRouteModal()" title="Edit route" type="button">
 <span class="material-symbols-outlined">edit_location</span>
 </button>
 </div>
+
 <!-- Chat Messages Area -->
-<div class="flex-1 overflow-y-auto custom-scrollbar p-6 flex flex-col gap-stack-md bg-surface-bright">
-<!-- Date Separator -->
-<div class="flex items-center justify-center my-2">
+<div class="flex-1 overflow-y-auto custom-scrollbar p-4 sm:p-6 flex flex-col gap-stack-md bg-surface-bright" id="chatMessagesBox">
+<div class="flex items-center justify-center my-1">
 <span class="bg-surface-container-high text-on-surface-variant text-label-caps font-label-caps px-3 py-1 rounded-full">Today</span>
 </div>
-<!-- System Message -->
 <div class="flex justify-center">
-<div class="bg-primary-fixed-dim bg-opacity-20 text-on-primary-fixed-variant text-body-sm font-body-sm px-4 py-2 rounded-full flex items-center gap-2 max-w-md text-center">
+<div class="bg-primary-fixed-dim bg-opacity-20 text-on-primary-fixed-variant text-body-sm px-4 py-2 rounded-full flex items-center gap-2 max-w-md text-center">
 <span class="material-symbols-outlined text-sm">auto_awesome</span>
-                            Itinerary AI suggested 3 new activities for Day 2.
-                        </div>
+Itinerary AI suggested 3 new activities for Day 2.
 </div>
-<!-- Other User Message -->
-<div class="flex gap-3 max-w-[80%]">
-<img class="w-8 h-8 rounded-full object-cover shrink-0 mt-1" data-alt="A small circular avatar of a young man with glasses, set against a white background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCdZxYP6GGMj2WToDB_Y8jCcer0O6vzWHdLAiiTCGcQAVn7kzYdXOAj_KwvThih0azrU-5Q93H_-o4Bbm0xaH1Z3bbWxIfM5o8_jm1Yc5W0hJyJN6OPpt4dsufWpbEPyTdRWr_zFav3KxdFStzItllPRey8t11PQv5G3Aeu-wFxDhGzHUYiojOROuxTH4ZlOsBXsXdtMZOVHRsXBy44lvg8U4QpYWleiqZ8VpKd61X6MxTj_8NpKyNZ"/>
+</div>
+<div class="flex gap-3 max-w-[88%] sm:max-w-[80%]">
+<img class="w-8 h-8 rounded-full object-cover shrink-0 mt-1" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCdZxYP6GGMj2WToDB_Y8jCcer0O6vzWHdLAiiTCGcQAVn7kzYdXOAj_KwvThih0azrU-5Q93H_-o4Bbm0xaH1Z3bbWxIfM5o8_jm1Yc5W0hJyJN6OPpt4dsufWpbEPyTdRWr_zFav3KxdFStzItllPRey8t11PQv5G3Aeu-wFxDhGzHUYiojOROuxTH4ZlOsBXsXdtMZOVHRsXBy44lvg8U4QpYWleiqZ8VpKd61X6MxTj_8NpKyNZ" alt="David C."/>
 <div class="flex flex-col gap-1">
 <div class="flex items-baseline gap-2">
-<span class="text-body-sm font-body-sm font-medium text-on-surface">David C.</span>
+<span class="text-body-sm font-medium text-on-surface">David C.</span>
 <span class="text-label-caps font-label-caps text-on-surface-variant">10:42 AM</span>
 </div>
-<div class="bg-surface-container px-4 py-3 rounded-2xl rounded-tl-sm text-body-md font-body-md text-on-surface">
-                                I think we should definitely try to fit in the Mount Batur sunrise trek. Anyone opposed to waking up at 2 AM? 😅
-                            </div>
-<!-- Reaction -->
+<div class="bg-surface-container px-4 py-3 rounded-2xl rounded-tl-sm text-body-sm sm:text-body-md text-on-surface">
+I think we should definitely try to fit in the Mount Batur sunrise trek. Anyone opposed to waking up at 2 AM? 😅
+</div>
 <div class="flex gap-1 mt-1">
-<button class="bg-surface-container-high hover:bg-surface-container-highest px-2 py-1 rounded-full text-sm flex items-center gap-1 transition-colors border border-surface-variant">
-                                    👍 <span class="text-label-caps font-label-caps text-on-surface-variant">2</span>
+<button class="bg-surface-container-high hover:bg-surface-container-highest px-2.5 py-1 rounded-full text-sm flex items-center gap-1 transition-colors border border-surface-variant" onclick="toggleReaction(this)" type="button">
+👍 <span class="reaction-count text-label-caps font-label-caps text-on-surface-variant">2</span>
 </button>
 </div>
 </div>
 </div>
-<!-- Current User Message -->
-<div class="flex gap-3 max-w-[80%] self-end flex-row-reverse">
-<img class="w-8 h-8 rounded-full object-cover shrink-0 mt-1" data-alt="A small circular avatar of a young professional woman, set against a clean background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB7xfsHejvmkiO3OUuaikzUyxc2xmBkJBSBPpDlsO7j_rBX9lY0VMjGUQZIsCQ61YMy3k9ju4gFtKytFgt4WTyXg7YWb8oXV5QMTJkS1pyv9rNxF16a2yw_vEZ7tWs-SnTL47FuhhSo5MxeI0SqXDvpzeGe-4kWv2NtWolq6Djp6H6YQRAKuhJPdYCemssBk7-olA9j0tdf1mIITAzTnBmfxPBdx4R8x88_8aMBbIoLgoNiBgDdBbvW"/>
+<div class="flex gap-3 max-w-[88%] sm:max-w-[80%] self-end flex-row-reverse">
+<img class="w-8 h-8 rounded-full object-cover shrink-0 mt-1" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB7xfsHejvmkiO3OUuaikzUyxc2xmBkJBSBPpDlsO7j_rBX9lY0VMjGUQZIsCQ61YMy3k9ju4gFtKytFgt4WTyXg7YWb8oXV5QMTJkS1pyv9rNxF16a2yw_vEZ7tWs-SnTL47FuhhSo5MxeI0SqXDvpzeGe-4kWv2NtWolq6Djp6H6YQRAKuhJPdYCemssBk7-olA9j0tdf1mIITAzTnBmfxPBdx4R8x88_8aMBbIoLgoNiBgDdBbvW" alt="You"/>
 <div class="flex flex-col gap-1 items-end">
 <div class="flex items-baseline gap-2 flex-row-reverse">
-<span class="text-body-sm font-body-sm font-medium text-on-surface">You</span>
+<span class="text-body-sm font-medium text-on-surface">You</span>
 <span class="text-label-caps font-label-caps text-on-surface-variant">10:45 AM</span>
 </div>
-<div class="bg-secondary-fixed text-on-secondary-fixed px-4 py-3 rounded-2xl rounded-tr-sm text-body-md font-body-md">
-                                I'm in! Let's schedule it for Day 3 so we have time to recover from the flight first.
-                            </div>
+<div class="bg-secondary-fixed text-on-secondary-fixed px-4 py-3 rounded-2xl rounded-tr-sm text-body-sm sm:text-body-md">
+I'm in! Let's schedule it for Day 3 so we have time to recover from the flight first.
 </div>
 </div>
-<!-- System action message -->
-<div class="flex justify-center my-4">
-<div class="flex items-center gap-2 text-body-sm font-body-sm text-on-surface-variant bg-surface-container px-4 py-2 rounded-full border border-surface-variant">
-<span class="material-symbols-outlined text-sm">edit_calendar</span>
-                            Sarah moved "Mount Batur Trek" to Day 3
-                        </div>
 </div>
 </div>
+
 <!-- Chat Input -->
-<div class="p-4 bg-surface-container-lowest border-t border-surface-container">
+<form class="p-3 sm:p-4 bg-surface-container-lowest border-t border-surface-container" id="chatForm" onsubmit="sendChatMessage(event)">
 <div class="flex items-end gap-2 bg-surface-container-low rounded-xl border border-outline-variant focus-within:border-primary-container focus-within:ring-1 focus-within:ring-primary-container transition-all p-2">
-<button class="p-2 text-on-surface-variant hover:text-primary transition-colors rounded-full hover:bg-surface-container-high">
+<button class="p-2 text-on-surface-variant hover:text-primary transition-colors rounded-full hover:bg-surface-container-high" onclick="insertQuickPrompt()" title="Insert quick suggestion" type="button">
 <span class="material-symbols-outlined">add_circle</span>
 </button>
-<textarea class="flex-1 bg-transparent border-none focus:ring-0 resize-none text-body-md font-body-md text-on-surface py-2 custom-scrollbar max-h-32 min-h-[44px]" placeholder="Type a message or command (/)..." rows="1"></textarea>
-<button class="p-2 bg-secondary text-white rounded-lg hover:bg-opacity-90 transition-all flex items-center justify-center shrink-0">
+<textarea class="flex-1 bg-transparent border-none focus:ring-0 resize-none text-body-sm sm:text-body-md text-on-surface py-2 custom-scrollbar max-h-32 min-h-[42px]" id="chatInput" onkeydown="handleChatKeydown(event)" placeholder="Type a message..." rows="1"></textarea>
+<button class="p-2.5 bg-secondary text-white rounded-lg hover:bg-opacity-90 transition-all flex items-center justify-center shrink-0" type="submit">
 <span class="material-symbols-outlined">send</span>
 </button>
 </div>
-</div>
+</form>
 </section>
+
 <!-- Right Pane: Activity Feed & Itinerary Preview -->
-<aside class="flex-[2] flex flex-col gap-gutter min-w-[320px] max-w-[400px]">
-<!-- Quick Stats Bento -->
-<div class="grid grid-cols-2 gap-unit">
+<aside class="flex-[2] flex flex-col gap-gutter w-full lg:min-w-[320px] lg:max-w-[400px]">
+<div class="grid grid-cols-2 gap-gutter">
 <div class="bg-surface-container-lowest p-4 rounded-xl shadow-[0px_4px_20px_rgba(10,25,47,0.05)] flex flex-col gap-1 border border-surface-container-low">
 <span class="material-symbols-outlined text-on-tertiary-container mb-1">today</span>
 <span class="text-headline-md font-headline-md text-on-surface">12 Days</span>
@@ -304,92 +281,305 @@
 <span class="text-label-caps font-label-caps text-on-surface-variant">Est. Budget</span>
 </div>
 </div>
-<!-- Itinerary Preview -->
+
 <section class="flex-1 bg-surface-container-lowest rounded-xl shadow-[0px_4px_20px_rgba(10,25,47,0.05)] border border-surface-container-low flex flex-col overflow-hidden">
 <div class="p-4 border-b border-surface-container flex justify-between items-center bg-surface-container-lowest sticky top-0 z-10">
 <h3 class="text-headline-md font-headline-md text-on-surface">Draft Itinerary</h3>
-<button class="text-body-sm font-body-sm text-on-tertiary-container hover:underline font-medium">View Full</button>
+<a class="text-body-sm text-on-tertiary-container hover:underline font-medium" href="voting.html">Vote &amp; Full</a>
 </div>
-<div class="flex-1 overflow-y-auto custom-scrollbar p-4 flex flex-col gap-stack-lg relative">
-<!-- Connecting Line for timeline -->
+
+<div class="flex-1 overflow-y-auto custom-scrollbar p-4 flex flex-col gap-stack-lg relative" id="itineraryTimeline">
 <div class="absolute left-6 top-8 bottom-4 w-px bg-surface-variant z-0"></div>
-<!-- Day 1 -->
-<div class="relative z-10">
+
+<div class="relative z-10" data-day="Day 1">
 <div class="flex items-center gap-3 mb-stack-sm bg-surface-container-lowest py-1">
 <div class="w-4 h-4 rounded-full bg-secondary border-4 border-surface-container-lowest relative z-10"></div>
-<h4 class="text-body-lg font-body-lg font-semibold text-on-surface">Day 1: Arrival</h4>
+<h4 class="text-body-lg font-semibold text-on-surface">Day 1: Arrival</h4>
 <span class="text-label-caps font-label-caps text-on-surface-variant ml-auto">Oct 12</span>
 </div>
-<div class="flex flex-col gap-stack-sm pl-7">
-<!-- Activity Card (Transit) -->
-<div class="bg-surface-bright rounded-lg p-3 shadow-sm border-l-4 border-l-on-tertiary-container hover:shadow-md transition-shadow cursor-pointer relative group">
+<div class="flex flex-col gap-stack-sm pl-7 day-items">
+<div class="bg-surface-bright rounded-lg p-3 shadow-sm border-l-4 border-l-on-tertiary-container">
 <div class="flex justify-between items-start mb-1">
-<span class="text-body-sm font-body-sm font-medium text-on-surface">Flight SQ 32</span>
+<span class="text-body-sm font-medium text-on-surface">Flight SQ 32</span>
 <span class="text-label-caps font-label-caps text-on-surface-variant">14:00</span>
 </div>
-<p class="text-body-sm font-body-sm text-on-surface-variant">SFO to DPS via SIN</p>
+<p class="text-body-sm text-on-surface-variant">SFO to DPS via SIN</p>
 </div>
 </div>
 </div>
-<!-- Day 2 -->
-<div class="relative z-10">
+
+<div class="relative z-10" data-day="Day 2">
 <div class="flex items-center gap-3 mb-stack-sm bg-surface-container-lowest py-1">
 <div class="w-4 h-4 rounded-full bg-surface-variant border-4 border-surface-container-lowest relative z-10"></div>
-<h4 class="text-body-lg font-body-lg font-semibold text-on-surface">Day 2: Settling In</h4>
+<h4 class="text-body-lg font-semibold text-on-surface">Day 2: Settling In</h4>
 <span class="text-label-caps font-label-caps text-on-surface-variant ml-auto">Oct 13</span>
 </div>
-<div class="flex flex-col gap-stack-sm pl-7">
-<!-- Activity Card (Lodging) -->
-<div class="bg-surface-bright rounded-lg p-3 shadow-sm border-l-4 border-l-primary-container hover:shadow-md transition-shadow cursor-pointer relative group">
-<!-- Collaborative Presence Indicator -->
-<div class="absolute -right-1 -top-1 w-3 h-3 bg-tertiary-fixed rounded-full shadow-sm animate-pulse hidden group-hover:block" title="Sarah is viewing"></div>
+<div class="flex flex-col gap-stack-sm pl-7 day-items">
+<div class="bg-surface-bright rounded-lg p-3 shadow-sm border-l-4 border-l-primary-container">
 <div class="flex justify-between items-start mb-1">
-<span class="text-body-sm font-body-sm font-medium text-on-surface">Check-in: Ubud Villa</span>
+<span class="text-body-sm font-medium text-on-surface">Check-in: Ubud Villa</span>
 <span class="text-label-caps font-label-caps text-on-surface-variant">15:00</span>
 </div>
-<p class="text-body-sm font-body-sm text-on-surface-variant">Confirmation: #HK8922</p>
+<p class="text-body-sm text-on-surface-variant">Confirmation: #HK8922</p>
 </div>
-<!-- Activity Card (Dining) -->
-<div class="bg-surface-bright rounded-lg p-3 shadow-sm border-l-4 border-l-secondary hover:shadow-md transition-shadow cursor-pointer">
+<div class="bg-surface-bright rounded-lg p-3 shadow-sm border-l-4 border-l-secondary">
 <div class="flex justify-between items-start mb-1">
-<span class="text-body-sm font-body-sm font-medium text-on-surface">Welcome Dinner</span>
+<span class="text-body-sm font-medium text-on-surface">Welcome Dinner</span>
 <span class="text-label-caps font-label-caps text-on-surface-variant">19:30</span>
 </div>
-<p class="text-body-sm font-body-sm text-on-surface-variant">Locavore (Reservation pending)</p>
+<p class="text-body-sm text-on-surface-variant">Locavore (Reservation pending)</p>
 </div>
 </div>
 </div>
-<!-- Day 3 -->
-<div class="relative z-10">
+
+<div class="relative z-10" data-day="Day 3">
 <div class="flex items-center gap-3 mb-stack-sm bg-surface-container-lowest py-1">
 <div class="w-4 h-4 rounded-full bg-surface-variant border-4 border-surface-container-lowest relative z-10"></div>
-<h4 class="text-body-lg font-body-lg font-semibold text-on-surface">Day 3: Adventure</h4>
+<h4 class="text-body-lg font-semibold text-on-surface">Day 3: Adventure</h4>
 <span class="text-label-caps font-label-caps text-on-surface-variant ml-auto">Oct 14</span>
 </div>
-<div class="flex flex-col gap-stack-sm pl-7">
-<!-- Activity Card (Activity) -->
-<div class="bg-primary-fixed-dim bg-opacity-20 rounded-lg p-3 shadow-sm border-l-4 border-l-secondary-container hover:shadow-md transition-shadow cursor-pointer">
+<div class="flex flex-col gap-stack-sm pl-7 day-items">
+<div class="bg-primary-fixed-dim bg-opacity-20 rounded-lg p-3 shadow-sm border-l-4 border-l-secondary-container">
 <div class="flex justify-between items-start mb-1">
-<div class="flex items-center gap-1">
-<span class="text-body-sm font-body-sm font-medium text-on-surface">Mount Batur Sunrise Trek</span>
-<span class="material-symbols-outlined text-[14px] text-secondary">new_releases</span>
-</div>
+<span class="text-body-sm font-medium text-on-surface">Mount Batur Sunrise Trek</span>
 <span class="text-label-caps font-label-caps text-on-surface-variant">02:00</span>
 </div>
-<p class="text-body-sm font-body-sm text-on-surface-variant">Recently added by Sarah</p>
+<p class="text-body-sm text-on-surface-variant">Recently added by Sarah</p>
 </div>
 </div>
 </div>
 </div>
-<!-- Quick Add Action -->
+
 <div class="p-4 border-t border-surface-container bg-surface-container-lowest">
-<button class="w-full flex items-center justify-center gap-2 py-3 bg-secondary text-white rounded-full hover:shadow-lg hover:-translate-y-0.5 transition-all shadow-[0px_4px_20px_rgba(253,110,96,0.3)] font-medium">
+<button class="w-full flex items-center justify-center gap-2 py-3 bg-secondary text-white rounded-full hover:shadow-lg hover:-translate-y-0.5 transition-all shadow-[0px_4px_20px_rgba(253,110,96,0.3)] font-medium" onclick="openActivityModal()" type="button">
 <span class="material-symbols-outlined">add</span>
-                            Add Activity
-                        </button>
+Add Activity
+</button>
 </div>
 </section>
 </aside>
 </div>
 </main>
+
+<!-- Mobile Bottom Navigation -->
+<nav class="lg:hidden fixed bottom-0 inset-x-0 z-50 bg-surface-container-lowest border-t border-surface-variant flex justify-around items-center py-2 px-2">
+<a class="flex flex-col items-center text-on-surface-variant text-[11px]" href="index.html"><span class="material-symbols-outlined text-[20px]">map</span>Trips</a>
+<a class="flex flex-col items-center text-secondary font-bold text-[11px]" href="trip-room.html"><span class="material-symbols-outlined text-[20px]">group</span>Room</a>
+<a class="flex flex-col items-center text-on-surface-variant text-[11px]" href="voting.html"><span class="material-symbols-outlined text-[20px]">how_to_vote</span>Voting</a>
+<a class="flex flex-col items-center text-on-surface-variant text-[11px]" href="budget.html"><span class="material-symbols-outlined text-[20px]">payments</span>Budget</a>
+</nav>
+
+<!-- Add Activity Modal -->
+<div class="fixed inset-0 bg-black/40 backdrop-blur-xs z-50 hidden items-center justify-center p-4" id="activityModal">
+<div class="bg-surface-container-lowest rounded-2xl max-w-md w-full p-6 shadow-xl border border-surface-variant">
+<div class="flex justify-between items-center mb-4">
+<h3 class="text-headline-md font-headline-md text-primary">Add Itinerary Activity</h3>
+<button class="p-1 rounded-full hover:bg-surface-container" onclick="closeActivityModal()" type="button"><span class="material-symbols-outlined">close</span></button>
+</div>
+<form class="flex flex-col gap-4" onsubmit="addItineraryActivity(event)">
+<div>
+<label class="block text-label-caps text-on-surface-variant mb-1">Day</label>
+<select class="w-full rounded-xl border-outline-variant text-body-sm" id="actDay">
+<option value="Day 1">Day 1: Arrival</option>
+<option value="Day 2">Day 2: Settling In</option>
+<option value="Day 3" selected>Day 3: Adventure</option>
+</select>
+</div>
+<div class="grid grid-cols-3 gap-3">
+<div class="col-span-2">
+<label class="block text-label-caps text-on-surface-variant mb-1">Activity Title</label>
+<input class="w-full rounded-xl border-outline-variant text-body-sm" id="actTitle" placeholder="e.g., Tegalalang Rice Terrace" required type="text"/>
+</div>
+<div>
+<label class="block text-label-caps text-on-surface-variant mb-1">Time</label>
+<input class="w-full rounded-xl border-outline-variant text-body-sm" id="actTime" placeholder="09:00" required type="text"/>
+</div>
+</div>
+<div>
+<label class="block text-label-caps text-on-surface-variant mb-1">Notes</label>
+<input class="w-full rounded-xl border-outline-variant text-body-sm" id="actNote" placeholder="Short note or location" type="text"/>
+</div>
+<div class="flex justify-end gap-2 mt-2">
+<button class="px-4 py-2 rounded-full text-body-sm text-on-surface-variant hover:bg-surface-container" onclick="closeActivityModal()" type="button">Cancel</button>
+<button class="px-5 py-2 rounded-full bg-secondary text-white text-body-sm font-semibold" type="submit">Add to Draft</button>
+</div>
+</form>
+</div>
+</div>
+
+<!-- Edit Route Modal -->
+<div class="fixed inset-0 bg-black/40 backdrop-blur-xs z-50 hidden items-center justify-center p-4" id="routeModal">
+<div class="bg-surface-container-lowest rounded-2xl max-w-md w-full p-6 shadow-xl border border-surface-variant">
+<div class="flex justify-between items-center mb-4">
+<h3 class="text-headline-md font-headline-md text-primary">Update Trip Route</h3>
+<button class="p-1 rounded-full hover:bg-surface-container" onclick="closeRouteModal()" type="button"><span class="material-symbols-outlined">close</span></button>
+</div>
+<form class="flex flex-col gap-4" onsubmit="saveRoute(event)">
+<div>
+<label class="block text-label-caps text-on-surface-variant mb-1">Starting Point</label>
+<input class="w-full rounded-xl border-outline-variant text-body-sm" id="routeOriginInput" required type="text"/>
+</div>
+<div>
+<label class="block text-label-caps text-on-surface-variant mb-1">Destination</label>
+<input class="w-full rounded-xl border-outline-variant text-body-sm" id="routeDestInput" required type="text"/>
+</div>
+<div class="flex justify-end gap-2 mt-2">
+<button class="px-4 py-2 rounded-full text-body-sm text-on-surface-variant hover:bg-surface-container" onclick="closeRouteModal()" type="button">Cancel</button>
+<button class="px-5 py-2 rounded-full bg-primary-container text-white text-body-sm font-semibold" type="submit">Save Route</button>
+</div>
+</form>
+</div>
+</div>
+
+<script>
+const ROOM_KEY = 'oomechala_room_v1';
+let roomState = JSON.parse(localStorage.getItem(ROOM_KEY) || 'null') || {
+  origin: 'San Francisco (SFO)',
+  destination: 'Bali, Indonesia (DPS)',
+  messages: [],
+  activities: []
+};
+
+function saveRoom() {
+  localStorage.setItem(ROOM_KEY, JSON.stringify(roomState));
+}
+
+function renderRoomState() {
+  document.getElementById('originText').textContent = roomState.origin;
+  document.getElementById('destText').textContent = roomState.destination;
+
+  document.querySelectorAll('.dynamic-msg').forEach(el => el.remove());
+  const box = document.getElementById('chatMessagesBox');
+  roomState.messages.forEach(m => {
+    const div = document.createElement('div');
+    div.className = 'dynamic-msg flex gap-3 max-w-[88%] sm:max-w-[80%] self-end flex-row-reverse';
+    div.innerHTML = `
+      <img class="w-8 h-8 rounded-full object-cover shrink-0 mt-1" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB7xfsHejvmkiO3OUuaikzUyxc2xmBkJBSBPpDlsO7j_rBX9lY0VMjGUQZIsCQ61YMy3k9ju4gFtKytFgt4WTyXg7YWb8oXV5QMTJkS1pyv9rNxF16a2yw_vEZ7tWs-SnTL47FuhhSo5MxeI0SqXDvpzeGe-4kWv2NtWolq6Djp6H6YQRAKuhJPdYCemssBk7-olA9j0tdf1mIITAzTnBmfxPBdx4R8x88_8aMBbIoLgoNiBgDdBbvW" alt="You"/>
+      <div class="flex flex-col gap-1 items-end">
+        <div class="flex items-baseline gap-2 flex-row-reverse">
+          <span class="text-body-sm font-medium text-on-surface">You</span>
+          <span class="text-label-caps font-label-caps text-on-surface-variant">${m.time}</span>
+        </div>
+        <div class="bg-secondary-fixed text-on-secondary-fixed px-4 py-3 rounded-2xl rounded-tr-sm text-body-sm sm:text-body-md">${m.text}</div>
+      </div>`;
+    box.appendChild(div);
+  });
+  box.scrollTop = box.scrollHeight;
+
+  document.querySelectorAll('.dynamic-act').forEach(el => el.remove());
+  roomState.activities.forEach(a => {
+    const daySection = document.querySelector(`[data-day="${a.day}"] .day-items`);
+    if (!daySection) return;
+    const card = document.createElement('div');
+    card.className = 'dynamic-act bg-surface-bright rounded-lg p-3 shadow-sm border-l-4 border-l-on-tertiary-container';
+    card.innerHTML = `
+      <div class="flex justify-between items-start mb-1">
+        <span class="text-body-sm font-medium text-on-surface">${a.title}</span>
+        <span class="text-label-caps font-label-caps text-on-surface-variant">${a.time}</span>
+      </div>
+      <p class="text-body-sm text-on-surface-variant">${a.note || 'Added to trip draft'}</p>`;
+    daySection.appendChild(card);
+  });
+}
+
+function sendChatMessage(e) {
+  e.preventDefault();
+  const input = document.getElementById('chatInput');
+  const text = input.value.trim();
+  if (!text) return;
+  const now = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+  roomState.messages.push({ text, time: now });
+  saveRoom();
+  renderRoomState();
+  input.value = '';
+  input.style.height = 'auto';
+}
+
+function handleChatKeydown(e) {
+  if (e.key === 'Enter' && !e.shiftKey) {
+    e.preventDefault();
+    document.getElementById('chatForm').requestSubmit();
+  }
+}
+
+function insertQuickPrompt() {
+  const input = document.getElementById('chatInput');
+  input.value = 'Let’s check the group vote on Day 2 & Day 3 stops!';
+  input.focus();
+}
+
+function toggleReaction(btn) {
+  const span = btn.querySelector('.reaction-count');
+  const active = btn.dataset.liked === '1';
+  const count = parseInt(span.textContent, 10) || 0;
+  btn.dataset.liked = active ? '0' : '1';
+  span.textContent = active ? Math.max(0, count - 1) : count + 1;
+  btn.classList.toggle('bg-primary-fixed', !active);
+}
+
+function openActivityModal() {
+  const m = document.getElementById('activityModal');
+  m.classList.remove('hidden');
+  m.classList.add('flex');
+}
+
+function closeActivityModal() {
+  const m = document.getElementById('activityModal');
+  m.classList.add('hidden');
+  m.classList.remove('flex');
+}
+
+function addItineraryActivity(e) {
+  e.preventDefault();
+  const day = document.getElementById('actDay').value;
+  const title = document.getElementById('actTitle').value.trim();
+  const time = document.getElementById('actTime').value.trim();
+  const note = document.getElementById('actNote').value.trim();
+  if (!title || !time) return;
+
+  roomState.activities.push({ day, title, time, note });
+  const now = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+  roomState.messages.push({ text: `Added "${title}" (${time}) to ${day}`, time: now });
+  saveRoom();
+  renderRoomState();
+  e.target.reset();
+  closeActivityModal();
+}
+
+function openRouteModal() {
+  document.getElementById('routeOriginInput').value = roomState.origin;
+  document.getElementById('routeDestInput').value = roomState.destination;
+  const m = document.getElementById('routeModal');
+  m.classList.remove('hidden');
+  m.classList.add('flex');
+}
+
+function closeRouteModal() {
+  const m = document.getElementById('routeModal');
+  m.classList.add('hidden');
+  m.classList.remove('flex');
+}
+
+function saveRoute(e) {
+  e.preventDefault();
+  roomState.origin = document.getElementById('routeOriginInput').value.trim() || roomState.origin;
+  roomState.destination = document.getElementById('routeDestInput').value.trim() || roomState.destination;
+  saveRoom();
+  renderRoomState();
+  closeRouteModal();
+}
+
+function copyRoomInvite() {
+  if (navigator.clipboard) navigator.clipboard.writeText(window.location.href);
+  alert('Trip room invite link copied!');
+}
+
+function resetRoomDemo() {
+  localStorage.removeItem(ROOM_KEY);
+  roomState = { origin: 'San Francisco (SFO)', destination: 'Bali, Indonesia (DPS)', messages: [], activities: [] };
+  renderRoomState();
+}
+
+renderRoomState();
+</script>
 </body></html>
